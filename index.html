@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revlectric - Revolutionizing Autonomous Small Vehicles</title>
+    <style>
+        /* Global Styles - Inspired by NVIDIA/AMD: Dark theme, modern, high-tech */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        a {
+            color: #00ff00; /* Green accent like NVIDIA */
+            text-decoration: none;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+        header.scrolled {
+            background: #111;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ff00;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        nav ul li a {
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #fff;
+        }
+
+        /* Hero Section - Full-screen with animation, like NVIDIA's keynote */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: url('https://via.placeholder.com/1920x1080?text=Revlectric+Hero+Image') no-repeat center/cover; /* Replace with actual image */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        #hero > * {
+            position: relative;
+            z-index: 2;
+        }
+        #hero h1 {
+            font-size: 4em;
+            margin: 0;
+            animation: fadeInDown 1s ease-out;
+        }
+        #hero p {
+            font-size: 1.5em;
+            margin: 20px 0;
+            animation: fadeInUp 1s ease-out 0.5s;
+            animation-fill-mode: backwards;
+        }
+        .cta-button {
+            background: #00ff00;
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            background: #fff;
+            color: #000;
+        }
+
+        /* Why Revlectric Section - Like AMD's Why AMD */
+        #why {
+            padding: 100px 20px;
+            text-align: center;
+            background: #111;
+        }
+        #why h2 {
+            font-size: 3em;
+            margin-bottom: 50px;
+            animation: fadeIn 1s;
+        }
+        .features {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        .feature {
+            max-width: 300px;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+        .feature h3 {
+            color: #00ff00;
+        }
+
+        /* Products Section - Carousel like LTT's Best Sellers */
+        #products {
+            padding: 100px 20px;
+            background: #000;
+            text-align: center;
+        }
+        #products h2 {
+            font-size: 3em;
+            margin-bottom: 50px;
+        }
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            scroll-snap-type: x mandatory;
+            padding: 20px;
+        }
+        .product {
+            min-width: 300px;
+            background: #222;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: box-shadow 0.3s;
+            scroll-snap-align: center;
+        }
+        .product:hover {
+            box-shadow: 0 0 20px #00ff00;
+        }
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            animation: zoomIn 1s;
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 20px;
+            background: #111;
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2.5em; }
+            #hero p { font-size: 1.2em; }
+            .features { flex-direction: column; }
+            .carousel { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Revlectric</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#why">Why Revlectric</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1>Revolutionizing Autonomous Small Vehicles with ESP32 Technology</h1>
+        <p>Build and produce cutting-edge RC cars and autonomous vehicles for hobbyists, educators, and innovators.</p>
+        <a href="#products" class="cta-button">Explore Our Products</a>
+    </section>
+
+    <section id="why">
+        <h2>Why Revlectric</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>Innovative ESP32 Integration</h3>
+                <p>Powered by ESP32 for seamless connectivity, low power consumption, and advanced features in every vehicle.</p>
+            </div>
+            <div class="feature">
+                <h3>User-Friendly Design</h3>
+                <p>Intuitive controls and customizable kits make our vehicles accessible for beginners and experts alike.</p>
+            </div>
+            <div class="feature">
+                <h3>Autonomous Capabilities</h3>
+                <p>AI-driven autonomy for obstacle avoidance, pathfinding, and real-world applications.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2>Our Products</h2>
+        <div class="carousel">
+            <div class="product">
+                <img src="https://via.placeholder.com/300x200?text=RC+Car+Model+1" alt="RC Car Model 1">
+                <h3>Turbo RC Car</h3>
+                <p>High-speed RC car with ESP32 for wireless control and upgrades.</p>
+                <a href="#" class="cta-button">Buy Now</a>
+            </div>
+            <div class="product">
+                <img src="https://via.placeholder.com/300x200?text=Autonomous+Vehicle+Kit" alt="Autonomous Vehicle Kit">
+                <h3>Autonomous Explorer Kit</h3>
+                <p>Build-your-own autonomous vehicle with sensors and AI modules.</p>
+                <a href="#" class="cta-button">Buy Now</a>
+            </div>
+            <div class="product">
+                <img src="https://via.placeholder.com/300x200?text=Advanced+RC+System" alt="Advanced RC System">
+                <h3>Pro RC System</h3>
+                <p>Advanced features for racing and precision control.</p>
+                <a href="#" class="cta-button">Buy Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>Contact us: info@revlectric.com | Follow us on social media</p>
+        <p>&copy; 2025 Revlectric. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Simple scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('scrolled', window.scrollY > 0);
+        });
+    </script>
+</body>
+</html>
